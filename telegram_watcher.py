@@ -42,15 +42,15 @@ def load_state():
         return None
 
 
-def fmt_position(pos):
+def fmt_position(pos, symbol="?"):
     side = pos.get("side", "?")
-    symbol = pos.get("symbol", "?")
     entry = pos.get("entry_spread", "?")
-    lots = pos.get("lots", 1)
+    lots = pos.get("leg_lots") or [1, 1]
+    lots_str = f"{lots[0]}:{lots[1]}" if isinstance(lots, (list, tuple)) else str(lots)
     return (
         f"<b>{symbol}</b>\n"
         f"Side: {side}\n"
-        f"Lots: {lots}\n"
+        f"Lots: {lots_str}\n"
         f"Entry spread: {entry}"
     )
 
@@ -77,17 +77,17 @@ def main():
         # New entries
         for sym, pos in positions.items():
             if sym not in last_positions:
-                msg = f"🟢 <b>ENTRY</b>\n{fmt_position(pos)}"
+                msg = f"🟢 <b>ENTRY</b>\n{fmt_position(pos, sym)}"
                 send_telegram(msg)
 
         # Exits + realized PnL
         if len(closed_trades) > last_closed_count:
             for trade in closed_trades[last_closed_count:]:
-                symbol = trade.get("symbol", "?")
-                side = trade.get("side", "?")
-                pnl = trade.get("pnl", 0)
-                lots = trade.get("lots", 1)
-                exit_spread = trade.get("exit_spread", "?")
+                symbol = trade.get("Symbol", "?")
+                side = trade.get("Side", "?")
+                pnl = trade.get("Total PnL", 0)
+                lots = trade.get("Lots", "1:1")
+                exit_spread = trade.get("Exit Spread", "?")
                 emoji = "✅" if pnl >= 0 else "❌"
                 msg = (
                     f"{emoji} <b>EXIT</b>\n"
