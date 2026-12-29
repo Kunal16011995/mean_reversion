@@ -1,0 +1,6 @@
+requests
+pyotp
+pytz
+websocket-client
+openpyxl
+flask

@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Build / distribution
+build/
+dist/
+*.egg-info/
+*.tar.gz
+*.zip
+
+# Credentials and environment
+.env
+.env.*
+!/.env.example
+telegram.env
+DHAN_CREDS.json
+DHAN_CREDS.example.json
+
+# Runtime state and cache
+MCX_*.json
+MCX_*.xlsx
+MCX_*.csv
+MCX_*.signal
+MCX_OHLC_CACHE.json
+MCX_DASHBOARD_STATE.json
+MCX_Clients_Login_Data.json
+MCX_POSITION.json
+MCX_TRADE_HISTORY.json
+MCX_LIVE_PNL.xlsx
+MCX_LIVE_FILTER.json
+MCX_LADDER_POSITIONS.json
+MCX_LADDER_ORDER.json
+MCX_STUCK_POSITIONS.json
+
+# Logs and output
+LOGS/
+TRADES/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
